@@ -1,0 +1,11 @@
+D:\DragonGuard-Agent\DragonGuard.Launcher\bin\Release\net6.0-windows10.0.19041.0\win-x64\publish\DragonGuardLauncher.exe
+D:\DragonGuard-Agent\DragonGuard.Launcher\bin\Release\net6.0-windows10.0.19041.0\win-x64\publish\DragonGuardLauncher.dll
+D:\DragonGuard-Agent\DragonGuard.Launcher\bin\Release\net6.0-windows10.0.19041.0\win-x64\publish\DragonGuardLauncher.deps.json
+D:\DragonGuard-Agent\DragonGuard.Launcher\bin\Release\net6.0-windows10.0.19041.0\win-x64\publish\DragonGuardLauncher.runtimeconfig.json
+D:\DragonGuard-Agent\DragonGuard.Launcher\bin\Release\net6.0-windows10.0.19041.0\win-x64\publish\DragonGuardLauncher.pdb
+D:\DragonGuard-Agent\DragonGuard.Launcher\bin\Release\net6.0-windows10.0.19041.0\win-x64\publish\Microsoft.Windows.SDK.NET.dll
+D:\DragonGuard-Agent\DragonGuard.Launcher\bin\Release\net6.0-windows10.0.19041.0\win-x64\publish\WinRT.Runtime.dll
+D:\DragonGuard-Agent\DragonGuard.Launcher\bin\Release\net6.0-windows10.0.19041.0\win-x64\publish\Newtonsoft.Json.dll
+D:\DragonGuard-Agent\DragonGuard.Launcher\bin\Release\net6.0-windows10.0.19041.0\win-x64\publish\QRCoder.dll
+D:\DragonGuard-Agent\DragonGuard.Launcher\bin\Release\net6.0-windows10.0.19041.0\win-x64\publish\System.Diagnostics.EventLog.Messages.dll
+D:\DragonGuard-Agent\DragonGuard.Launcher\bin\Release\net6.0-windows10.0.19041.0\win-x64\publish\System.ServiceProcess.ServiceController.dll

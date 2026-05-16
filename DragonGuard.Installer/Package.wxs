@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+
+  <Package Name="DragonGuard"
+           Manufacturer="DragonGuard"
+           Version="1.0.0"
+           UpgradeCode="12345678-1234-1234-1234-123456789012">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version is already installed." />
+
+    <!-- Properties -->
+    <Property Id="COMPANY_TOKEN" Secure="yes" />
+    <Property Id="LAUNCHER_AUTOSTART" Value="1" />
+
+    <!-- Directories -->
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="INSTALLFOLDER" Name="DragonGuard">
+          <Directory Id="LOGFOLDER" Name="Logs" />
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="DragonGuard" />
+      </Directory>
+    </Directory>
+
+    <!-- Components -->
+    <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+
+      <!-- Agent Service -->
+      <Component Id="AgentService"
+                 Guid="A1B2C3D4-E5F6-7890-1234-567890ABCDEF">
+        <File Id="DragonGuardAgentExe"
+              Source="..\DragonGuard\publish\DragonGuard.exe"
+              KeyPath="yes"
+              Name="DragonGuardAgent.exe" />
+        <util:ServiceConfig
+              ServiceName="DragonGuardAgent"
+              FirstFailureActionType="restart"
+              SecondFailureActionType="restart"
+              ThirdFailureActionType="restart"
+              ResetPeriodInDays="1"
+              RestartServiceDelayInSeconds="5" />
+
+        <ServiceInstall Id="DragonGuardService"
+                        Name="DragonGuardAgent"
+                        DisplayName="DragonGuard Security Agent"
+                        Description="Proximity-based workstation lock agent. Auto-locks when owner walks away."
+                        Type="ownProcess"
+                        Start="auto"
+                        ErrorControl="normal"
+                        Account="LocalSystem" />
+
+        <ServiceControl Id="StartAgentService"
+                        Name="DragonGuardAgent"
+                        Start="install"
+                        Stop="both"
+                        Remove="uninstall"
+                        Wait="yes" />
+      </Component>
+
+      <!-- Backend Executable -->
+      <Component Id="BackendExe"
+                 Guid="B2C3D4E5-F6A7-8901-2345-678901BCDEFA">
+        <File Id="DragonGuardBackendExe"
+              Source="..\DragonGuard.Backend\dist\DragonGuardBackend.exe"
+              KeyPath="yes" />
+      </Component>
+
+      <!-- Launcher -->
+      <Component Id="Launcher"
+                 Guid="C3D4E5F6-A7B8-9012-3456-789012CDEFAB">
+        <File Id="DragonGuardLauncherExe"
+              Source="..\DragonGuard.Launcher\publish\DragonGuardLauncher.exe"
+              KeyPath="yes" />
+
+        <!-- Shortcut in Start Menu -->
+        <Shortcut Id="LauncherStartMenu"
+                  Name="DragonGuard"
+                  Description="DragonGuard Security Platform"
+                  Target="[INSTALLFOLDER]DragonGuardLauncher.exe"
+                  Directory="ApplicationProgramsFolder"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="DragonGuardIcon.ico"
+                  Show="minimized" />
+      </Component>
+
+      <!-- Registry Configuration -->
+      <Component Id="RegistryConfig"
+                 Guid="D4E5F6A7-B8C9-0123-4567-890123DEFABC">
+        <RegistryValue Root="HKLM"
+                       Key="SOFTWARE\DragonGuard"
+                       Name="CompanyToken"
+                       Type="string"
+                       Value="[COMPANY_TOKEN]"
+                       KeyPath="no" />
+
+        <RegistryValue Root="HKLM"
+                       Key="SOFTWARE\DragonGuard"
+                       Name="ApiBaseUrl"
+                       Type="string"
+                       Value="http://localhost:8000"
+                       KeyPath="no" />
+
+        <RegistryValue Root="HKLM"
+                       Key="SOFTWARE\DragonGuard"
+                       Name="InstallPath"
+                       Type="string"
+                       Value="[INSTALLFOLDER]"
+                       KeyPath="no" />
+
+        <!-- Auto-start launcher on user login -->
+        <RegistryValue Root="HKLM"
+                       Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Run"
+                       Name="DragonGuard"
+                       Type="string"
+                       Value="[INSTALLFOLDER]DragonGuardLauncher.exe"
+                       KeyPath="no" />
+      </Component>
+
+      <!-- ProgramData folder creation -->
+      <Component Id="ProgramDataSetup"
+                 Guid="E5F6A7B8-C9D0-1234-5678-901234EFABCD">
+        <CreateFolder Directory="CommonAppDataFolder"
+                       Guid="F6A7B8C9-D0E1-2345-6789-012345FABCDE">
+          <CreateFolder Name="DragonGuard" />
+        </CreateFolder>
+      </Component>
+
+    </ComponentGroup>
+
+    <!-- Features -->
+    <Feature Id="ProductFeature"
+             Title="DragonGuard"
+             Level="1"
+             ConfigurableDirectory="INSTALLFOLDER">
+      <ComponentGroupRef Id="ProductComponents" />
+    </Feature>
+
+    <!-- Custom Actions -->
+    <!-- Launch the backend and tray app after install (optional) -->
+    <CustomAction Id="LaunchApplication"
+                   BinaryRef="Wix4UtilBinary"
+                   DllEntry="WixShellExec"
+                   Impersonate="yes"
+                   Return="asyncNoWait"
+                   Execute="immediate"
+                   Condition="LAUNCHER_AUTOSTART=1" />
+
+    <!-- Install sequence -->
+    <InstallExecuteSequence>
+      <!-- Start launcher after successful install -->
+      <Custom Action="LaunchApplication"
+                 After="InstallFinalize">
+        NOT Installed AND LAUNCHER_AUTOSTART
+      </Custom>
+    </InstallExecuteSequence>
+
+  </Package>
+
+  <!-- Icon resources -->
+  <Icon Id="DragonGuardIcon.ico"
+         SourceFile="..\DragonGuard.Launcher\icon.ico" />
+
+</Wix>

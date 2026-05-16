@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- Windows Service requires net6.0-windows or later for WinRT BLE APIs -->
+    <TargetFramework>net6.0-windows10.0.19041.0</TargetFramework>
+    <AssemblyName>DragonGuard</AssemblyName>
+    <RootNamespace>DragonGuard</RootNamespace>
+    <Version>1.0.0</Version>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- Required for Windows BLE APIs -->
+    <UseWindowsForms>false</UseWindowsForms>
+    <UseWPF>false</UseWPF>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <Platforms>x64</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Windows Service support -->
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="8.0.0" />
+
+    <!-- HTTP client for backend API -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+
+    <!--
+      WinRT BLE APIs are available natively in net6.0-windows10.0.19041.0+
+      No additional NuGet package needed for:
+        Windows.Devices.Bluetooth.Advertisement
+        Windows.Devices.Bluetooth
+        Windows.Devices.Enumeration
+    -->
+  </ItemGroup>
+
+  
+
+</Project>
+

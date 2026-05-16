@@ -1,0 +1,230 @@
+<UserControl x:Class="DragonGuard.Launcher.Pages.StatusPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BackgroundDarkBrush}">
+
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="40,32" MaxWidth="700">
+
+                <TextBlock Text="Status Dashboard"
+                          FontSize="28"
+                          FontWeight="Bold"
+                          Foreground="{StaticResource TextPrimaryBrush}"
+                          Margin="0,0,0,8"/>
+
+                <TextBlock Text="Monitor and control your DragonGuard protection"
+                          FontSize="14"
+                          Foreground="{StaticResource TextSecondaryBrush}"
+                          Margin="0,0,0,32"/>
+
+                <!-- Setup Complete Banner -->
+                <Border x:Name="SetupCompleteBanner"
+                      Background="{StaticResource BackgroundCardBrush}"
+                      BorderBrush="{StaticResource AccentGreenBrush}"
+                      BorderThickness="1"
+                      CornerRadius="8"
+                      Padding="20,16"
+                      Margin="0,0,0,24"
+                      Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="✓ Setup Complete"
+                                  FontSize="16"
+                                  FontWeight="SemiBold"
+                                  Foreground="{StaticResource AccentGreenBrush}"
+                                  Margin="0,0,0,4"/>
+                        <TextBlock Text="DragonGuard is protecting your laptop. You can minimize this window to the system tray."
+                                  FontSize="13"
+                                  Foreground="{StaticResource TextSecondaryBrush}"
+                                  TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Backend Status Card -->
+                <Border Background="{StaticResource BackgroundCardBrush}"
+                       BorderBrush="{StaticResource BorderBrush}"
+                       BorderThickness="1"
+                       CornerRadius="8"
+                       Padding="20"
+                       Margin="0,0,0,16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <StackPanel Orientation="Horizontal"
+                                        VerticalAlignment="Center">
+                                <Ellipse x:Name="BackendStatusDot"
+                                       Width="12"
+                                       Height="12"
+                                       Fill="{StaticResource AccentRedBrush}"
+                                       Margin="0,0,10,0"/>
+
+                                <TextBlock Text="Backend"
+                                          FontSize="18"
+                                          FontWeight="SemiBold"
+                                          Foreground="{StaticResource TextPrimaryBrush}"
+                                          Margin="0,0,0,4"/>
+                            </StackPanel>
+
+                            <TextBlock x:Name="BackendStatusText"
+                                      Text="Checking..."
+                                      FontSize="13"
+                                      Foreground="{StaticResource TextSecondaryBrush}"
+                                      Margin="22,4,0,0"/>
+                        </StackPanel>
+
+                        <Button x:Name="StartBackendButton"
+                               Grid.Column="1"
+                               Content="Start Backend"
+                               Style="{StaticResource SecondaryButtonStyle}"
+                               Click="StartBackendButton_Click"
+                               Visibility="Collapsed"/>
+                    </Grid>
+                </Border>
+
+                <!-- Agent Service Status Card -->
+                <Border Background="{StaticResource BackgroundCardBrush}"
+                       BorderBrush="{StaticResource BorderBrush}"
+                       BorderThickness="1"
+                       CornerRadius="8"
+                       Padding="20"
+                       Margin="0,0,0,16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <StackPanel Orientation="Horizontal"
+                                        VerticalAlignment="Center">
+                                <Ellipse x:Name="AgentStatusDot"
+                                       Width="12"
+                                       Height="12"
+                                       Fill="{StaticResource AccentRedBrush}"
+                                       Margin="0,0,10,0"/>
+
+                                <TextBlock Text="Agent Service"
+                                          FontSize="18"
+                                          FontWeight="SemiBold"
+                                          Foreground="{StaticResource TextPrimaryBrush}"
+                                          Margin="0,0,0,4"/>
+                            </StackPanel>
+
+                            <TextBlock x:Name="AgentStatusText"
+                                      Text="Checking..."
+                                      FontSize="13"
+                                      Foreground="{StaticResource TextSecondaryBrush}"
+                                      Margin="22,4,0,0"/>
+                        </StackPanel>
+
+                        <Button x:Name="StartAgentButton"
+                               Grid.Column="1"
+                               Content="Start Agent"
+                               Style="{StaticResource SecondaryButtonStyle}"
+                               Click="StartAgentButton_Click"
+                               Visibility="Collapsed"/>
+                    </Grid>
+                </Border>
+
+                <!-- Paired Device Card -->
+                <Border Background="{StaticResource BackgroundCardBrush}"
+                       BorderBrush="{StaticResource BorderBrush}"
+                       BorderThickness="1"
+                       CornerRadius="8"
+                       Padding="20"
+                       Margin="0,0,0,16">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0"
+                                  Text="Paired Device"
+                                  FontSize="18"
+                                  FontWeight="SemiBold"
+                                  Foreground="{StaticResource TextPrimaryBrush}"
+                                  Margin="0,0,0,16"/>
+
+                        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="📱 "
+                                      FontSize="16"
+                                      Margin="0,0,8,0"/>
+                            <TextBlock x:Name="DeviceMacText"
+                                      Text="Not paired"
+                                      FontSize="14"
+                                      FontFamily="Consolas"
+                                      Foreground="{StaticResource TextPrimaryBrush}"
+                                      VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2" Orientation="Horizontal">
+                            <Ellipse x:Name="DeviceSignalDot"
+                                   Width="10"
+                                   Height="10"
+                                   Fill="{StaticResource TextSecondaryBrush}"
+                                   Margin="4,0,10,0"/>
+                            <TextBlock x:Name="DeviceRssiText"
+                                      Text="Device not in range"
+                                      FontSize="13"
+                                      Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Freeze Controls -->
+                <Border Background="{StaticResource BackgroundCardBrush}"
+                       BorderBrush="{StaticResource BorderBrush}"
+                       BorderThickness="1"
+                       CornerRadius="8"
+                       Padding="20"
+                       Margin="0,0,0,24">
+                    <StackPanel>
+                        <TextBlock Text="Device Controls"
+                                  FontSize="18"
+                                  FontWeight="SemiBold"
+                                  Foreground="{StaticResource TextPrimaryBrush}"
+                                  Margin="0,0,0,16"/>
+
+                        <StackPanel x:Name="FreezePanel" Orientation="Horizontal">
+                            <Button x:Name="FreezeButton"
+                                   Content="🧊 Freeze This Device"
+                                   Style="{StaticResource SecondaryButtonStyle}"
+                                   Background="#1E3A4C"
+                                   BorderBrush="#3B82F6"
+                                   Foreground="#60A5FA"
+                                   Click="FreezeButton_Click"
+                                   Width="200"
+                                   Height="44"
+                                   Margin="0,0,12,0"/>
+
+                            <Button x:Name="UnfreezeButton"
+                                   Content="Unfreeze"
+                                   Style="{StaticResource SecondaryButtonStyle}"
+                                   Click="UnfreezeButton_Click"
+                                   Visibility="Collapsed"
+                                   Width="140"
+                                   Height="44"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Minimize to Tray Button -->
+                <Button x:Name="MinimizeButton"
+                       Content="Minimize to Tray"
+                       Style="{StaticResource PrimaryButtonStyle}"
+                       Width="200"
+                       Height="44"
+                       HorizontalAlignment="Center"
+                       Click="MinimizeButton_Click"
+                       Visibility="Collapsed"/>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

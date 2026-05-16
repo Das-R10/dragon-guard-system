@@ -1,0 +1,265 @@
+<UserControl x:Class="DragonGuard.Launcher.Pages.PairingPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BackgroundDarkBrush}"
+             Unloaded="UserControl_Unloaded">
+
+    <Grid>
+        <StackPanel VerticalAlignment="Center" MaxWidth="500" Margin="40,0">
+
+            <TextBlock Text="Pair Your Phone"
+                      FontSize="28"
+                      FontWeight="Bold"
+                      Foreground="{StaticResource TextPrimaryBrush}"
+                      Margin="0,0,0,8"/>
+
+            <TextBlock Text="Choose a pairing method below"
+                      FontSize="14"
+                      Foreground="{StaticResource TextSecondaryBrush}"
+                      Margin="0,0,0,24"/>
+
+            <!-- Pairing Method Selection -->
+            <Border Background="{StaticResource BackgroundCardBrush}"
+                   BorderBrush="{StaticResource BorderBrush}"
+                   BorderThickness="1"
+                   CornerRadius="8"
+                   Padding="20,16"
+                   Margin="0,0,0,20">
+                <StackPanel>
+                    <!-- QR Code Option -->
+                    <Border x:Name="QrOptionBorder"
+                           Background="{StaticResource BackgroundHoverBrush}"
+                           BorderBrush="{StaticResource AccentBlueBrush}"
+                           BorderThickness="2"
+                           CornerRadius="8"
+                           Padding="16"
+                           Cursor="Hand"
+                           MouseLeftButtonDown="QrOptionBorder_MouseLeftButtonDown">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0"
+                                   Width="48" Height="48"
+                                   Background="{StaticResource AccentBlueBrush}"
+                                   CornerRadius="24">
+                                <TextBlock Text="📷"
+                                          FontSize="24"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="Scan QR Code (Recommended)"
+                                          FontSize="15"
+                                          FontWeight="SemiBold"
+                                          Foreground="{StaticResource TextPrimaryBrush}"/>
+                                <TextBlock Text="Scan a QR code with your phone for automatic pairing"
+                                          FontSize="12"
+                                          Foreground="{StaticResource TextSecondaryBrush}"
+                                          Margin="0,2,0,0"/>
+                            </StackPanel>
+
+                            <TextBlock Grid.Column="2"
+                                      Text="›"
+                                      FontSize="24"
+                                      Foreground="{StaticResource TextSecondaryBrush}"
+                                      VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Manual BLE Option -->
+                    <Border x:Name="ManualOptionBorder"
+                           Background="Transparent"
+                           BorderBrush="{StaticResource BorderBrush}"
+                           BorderThickness="1"
+                           CornerRadius="8"
+                           Padding="16"
+                           Cursor="Hand"
+                           MouseLeftButtonDown="ManualOptionBorder_MouseLeftButtonDown"
+                           Margin="0,12,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0"
+                                   Width="48" Height="48"
+                                   Background="{StaticResource BackgroundHoverBrush}"
+                                   CornerRadius="24">
+                                <TextBlock Text="📱"
+                                          FontSize="24"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="Scan Bluetooth Devices"
+                                          FontSize="15"
+                                          FontWeight="SemiBold"
+                                          Foreground="{StaticResource TextPrimaryBrush}"/>
+                                <TextBlock Text="Manually scan and select from nearby Bluetooth devices"
+                                          FontSize="12"
+                                          Foreground="{StaticResource TextSecondaryBrush}"
+                                          Margin="0,2,0,0"/>
+                            </StackPanel>
+
+                            <TextBlock Grid.Column="2"
+                                      Text="›"
+                                      FontSize="24"
+                                      Foreground="{StaticResource TextSecondaryBrush}"
+                                      VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- Instructions for QR -->
+            <Border x:Name="QrInstructions"
+                   Background="{StaticResource BackgroundCardBrush}"
+                   BorderBrush="{StaticResource BorderBrush}"
+                   BorderThickness="1"
+                   CornerRadius="8"
+                   Padding="16,12"
+                   Margin="0,0,0,20"
+                   Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="How to scan the QR code:"
+                              FontSize="14"
+                              FontWeight="SemiBold"
+                              Foreground="{StaticResource TextPrimaryBrush}"
+                              Margin="0,0,0,8"/>
+                    <TextBlock Text="1. Open the camera app on your phone"
+                              FontSize="13"
+                              Foreground="{StaticResource TextSecondaryBrush}"
+                              Margin="0,0,0,4"/>
+                    <TextBlock Text="2. Point it at the QR code on your screen"
+                              FontSize="13"
+                              Foreground="{StaticResource TextSecondaryBrush}"
+                              Margin="0,0,0,4"/>
+                    <TextBlock Text="3. Tap the notification to open the pairing page"
+                              FontSize="13"
+                              Foreground="{StaticResource TextSecondaryBrush}"
+                              Margin="0,0,0,4"/>
+                    <TextBlock Text="4. Enter your phone's Bluetooth MAC address"
+                              FontSize="13"
+                              Foreground="{StaticResource TextSecondaryBrush}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Scanning Indicator -->
+            <StackPanel x:Name="ScanningPanel"
+                      Orientation="Horizontal"
+                      HorizontalAlignment="Center"
+                      Visibility="Collapsed"
+                      Margin="0,0,0,20">
+                <Border Width="20" Height="20" Margin="0,0,10,0"
+                       BorderThickness="2"
+                       BorderBrush="{StaticResource AccentBlueBrush}"
+                       CornerRadius="10">
+                    <Border.Triggers>
+                        <EventTrigger RoutedEvent="Loaded">
+                            <BeginStoryboard>
+                                <Storyboard RepeatBehavior="Forever">
+                                    <DoubleAnimation Storyboard.TargetProperty="(Border.RenderTransform).(RotateTransform.Angle)"
+                                                    From="0" To="360"
+                                                    Duration="0:0:1"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </Border.Triggers>
+                    <Border.RenderTransform>
+                        <RotateTransform CenterX="10" CenterY="10"/>
+                    </Border.RenderTransform>
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Offset="0" Color="Transparent"/>
+                            <GradientStop Offset="1" Color="{StaticResource AccentBlue}"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+                <TextBlock Text="Scanning for Bluetooth devices..."
+                          Foreground="{StaticResource TextSecondaryBrush}"
+                          FontSize="14"/>
+            </StackPanel>
+
+            <!-- Devices List -->
+            <Border x:Name="DevicesPanel"
+                  Background="{StaticResource BackgroundCardBrush}"
+                  BorderBrush="{StaticResource BorderBrush}"
+                  BorderThickness="1"
+                  CornerRadius="8"
+                  Visibility="Collapsed"
+                  MaxHeight="300">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="DevicesListPanel">
+                        <!-- Devices will be added here dynamically -->
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Paired Success -->
+            <Border x:Name="PairedPanel"
+                  Background="{StaticResource BackgroundCardBrush}"
+                  BorderBrush="{StaticResource AccentGreenBrush}"
+                  BorderThickness="1"
+                  CornerRadius="8"
+                  Padding="20,16"
+                  Visibility="Collapsed"
+                  Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="✓ Paired Successfully"
+                              FontSize="18"
+                              FontWeight="SemiBold"
+                              Foreground="{StaticResource AccentGreenBrush}"
+                              Margin="0,0,0,8"/>
+
+                    <TextBlock x:Name="PairedDeviceText"
+                              Text="Your laptop will lock when this device is out of range."
+                              FontSize="14"
+                              Foreground="{StaticResource TextSecondaryBrush}"
+                              TextWrapping="Wrap"
+                              Margin="0,0,0,16"/>
+
+                    <StackPanel x:Name="ContinuePanel"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Center"
+                                Visibility="Collapsed">
+                        <Button Content="Scan Again"
+                               Style="{StaticResource SecondaryButtonStyle}"
+                               Width="140"
+                               Height="40"
+                               Click="ScanAgainButton_Click"
+                               Margin="0,0,12,0"/>
+
+                        <Button Content="Continue"
+                               Style="{StaticResource PrimaryButtonStyle}"
+                               Width="140"
+                               Height="40"
+                               Click="ContinueButton_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Error Message -->
+            <Border x:Name="ErrorPanel"
+                  Background="{StaticResource BackgroundCardBrush}"
+                  BorderBrush="{StaticResource AccentRedBrush}"
+                  BorderThickness="1"
+                  CornerRadius="8"
+                  Padding="16,12"
+                  Visibility="Collapsed">
+                <TextBlock x:Name="ErrorText"
+                          Text="Scan failed"
+                          FontSize="13"
+                          Foreground="{StaticResource AccentRedBrush}"/>
+            </Border>
+
+        </StackPanel>
+    </Grid>
+</UserControl>

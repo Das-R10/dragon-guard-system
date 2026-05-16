@@ -1,0 +1,10 @@
+D:\DragonGuard-Agent\DragonGuard.Launcher\publish\DragonGuardLauncher.exe
+D:\DragonGuard-Agent\DragonGuard.Launcher\publish\DragonGuardLauncher.dll
+D:\DragonGuard-Agent\DragonGuard.Launcher\publish\DragonGuardLauncher.deps.json
+D:\DragonGuard-Agent\DragonGuard.Launcher\publish\DragonGuardLauncher.runtimeconfig.json
+D:\DragonGuard-Agent\DragonGuard.Launcher\publish\DragonGuardLauncher.pdb
+D:\DragonGuard-Agent\DragonGuard.Launcher\publish\Microsoft.Windows.SDK.NET.dll
+D:\DragonGuard-Agent\DragonGuard.Launcher\publish\WinRT.Runtime.dll
+D:\DragonGuard-Agent\DragonGuard.Launcher\publish\Newtonsoft.Json.dll
+D:\DragonGuard-Agent\DragonGuard.Launcher\publish\System.Diagnostics.EventLog.Messages.dll
+D:\DragonGuard-Agent\DragonGuard.Launcher\publish\System.ServiceProcess.ServiceController.dll

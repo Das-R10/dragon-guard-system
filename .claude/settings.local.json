@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run:*)",
+      "Bash(dotnet --version)",
+      "Bash(python -m venv venv)",
+      "Bash(./venv/Scripts/pip.exe install:*)",
+      "Bash(./venv/Scripts/pip.exe list:*)",
+      "Bash(python:*)",
+      "Bash(dotnet restore:*)",
+      "Bash(where.exe dotnet:*)",
+      "Bash(\"/c/Program Files/dotnet/dotnet\" restore \"D:/DragonGuard-Agent/DragonGuard.Launcher/DragonGuard.Launcher.csproj\")",
+      "Bash(dotnet build:*)",
+      "Bash(dotnet publish:*)",
+      "Bash(Test-Path \"D:\\\\DragonGuard-Agent\\\\DragonGuard.Launcher\\\\publish\\\\DragonGuardLauncher.exe\")",
+      "Bash(pwsh -Command \"$PSVersionTable.PSVersion\")",
+      "Bash(find D:/DragonGuard-Agent -type f -name *.cs)",
+      "Bash(venvScriptspython -c \"from app.main import app; print\\(''Backend OK''\\)\")",
+      "Bash(venv/Scripts/python -c \"from app.main import app; print\\(''Backend OK''\\)\")",
+      "Bash(venv/Scripts/python -m py_compile app/main.py app/routers/pairing.py)",
+      "Bash(curl:*)",
+      "Bash(pwsh -Command \"Invoke-RestMethod -Uri 'http://localhost:8000/provision/company' -Method POST -Headers @{'x-master-key' = '31f99881e74571604c99a7b0a19c3a5a7d3bdc4c6ff2acaa33eca9860d109c1a'; 'Content-Type' = 'application/json'} -Body '{\\\\\"company_name\\\\\": \\\\\"Acme\\\\\", \\\\\"admin_email\\\\\": \\\\\"admin@acme.com\\\\\", \\\\\"admin_password\\\\\": \\\\\"pass\\\\\"}'\" 2>&1)",
+      "Bash(.venvScriptspython -c \"from app.main import app; print\\(''App loads OK''\\)\")",
+      "Bash(./venv/Scripts/python -c \"from app.main import app; print\\(''App loads OK''\\)\")",
+      "Bash(./venv/Scripts/python -c \"from app.main import app; print\\([r.path for r in app.routes]\\)\")",
+      "Bash(./venv/Scripts/pip show:*)",
+      "Bash(./venv/Scripts/python -c \":*)",
+      "Bash(.\\\\start.ps1 --setup)",
+      "Bash(powershell *)"
+    ]
+  }
+}

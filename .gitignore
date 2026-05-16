@@ -1,0 +1,25 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Flutter/Dart
+.dart_tool/
+build/
+.packages
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Node
+node_modules/
+
+# VS Code
+.vscode/
+
+# Android
+.gradle/
+local.properties
+
+# Mac
+.DS_Store

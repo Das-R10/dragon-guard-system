@@ -1,0 +1,89 @@
+<UserControl x:Class="DragonGuard.Launcher.Pages.WelcomePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BackgroundDarkBrush}">
+
+    <Grid>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="500">
+            <!-- Shield Icon -->
+            <Border Width="80" Height="80"
+                    Background="{StaticResource AccentBlueBrush}"
+                    CornerRadius="40"
+                    Margin="0,0,0,24">
+                <TextBlock Text="🛡️"
+                          FontSize="40"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"/>
+            </Border>
+
+            <TextBlock Text="DragonGuard"
+                      FontSize="32"
+                      FontWeight="Bold"
+                      Foreground="{StaticResource TextPrimaryBrush}"
+                      HorizontalAlignment="Center"
+                      Margin="0,0,0,8"/>
+
+            <TextBlock Text="Proximity security for your laptop"
+                      FontSize="16"
+                      Foreground="{StaticResource TextSecondaryBrush}"
+                      HorizontalAlignment="Center"
+                      Margin="0,0,0,40"/>
+
+            <TextBlock Text="DragonGuard automatically locks your laptop when you walk away. Just keep your phone in your pocket — we'll handle the rest."
+                      FontSize="14"
+                      Foreground="{StaticResource TextSecondaryBrush}"
+                      TextWrapping="Wrap"
+                      TextAlignment="Center"
+                      Margin="0,0,0,40"/>
+
+            <StackPanel x:Name="FirstRunPanel"
+                      HorizontalAlignment="Center"
+                      Margin="0,0,0,16">
+                <TextBlock Text="Let's get you set up"
+                          FontSize="18"
+                          FontWeight="SemiBold"
+                          Foreground="{StaticResource TextPrimaryBrush}"
+                          HorizontalAlignment="Center"
+                          Margin="0,0,0,20"/>
+
+                <Button x:Name="NextButton"
+                       Content="Get Started"
+                       Style="{StaticResource PrimaryButtonStyle}"
+                       Width="200"
+                       Height="44"
+                       Click="NextButton_Click"/>
+            </StackPanel>
+
+            <StackPanel x:Name="ConfiguredPanel"
+                      HorizontalAlignment="Center"
+                      Visibility="Collapsed">
+                <Border Background="{StaticResource BackgroundCardBrush}"
+                       BorderBrush="{StaticResource AccentGreenBrush}"
+                       BorderThickness="1"
+                       CornerRadius="8"
+                       Padding="24,16"
+                       Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="✓ Already Configured"
+                                  FontSize="16"
+                                  FontWeight="SemiBold"
+                                  Foreground="{StaticResource AccentGreenBrush}"
+                                  HorizontalAlignment="Center"
+                                  Margin="0,0,0,8"/>
+                        <TextBlock Text="Your laptop is protected by DragonGuard."
+                                  FontSize="14"
+                                  Foreground="{StaticResource TextSecondaryBrush}"
+                                  HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <Button Content="Go to Status Dashboard"
+                       Style="{StaticResource PrimaryButtonStyle}"
+                       Width="220"
+                       Height="44"
+                       Click="GoToStatusButton_Click"/>
+            </StackPanel>
+
+        </StackPanel>
+    </Grid>
+</UserControl>

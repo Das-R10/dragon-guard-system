@@ -1,0 +1,168 @@
+<UserControl x:Class="DragonGuard.Launcher.Pages.QrPairingPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BackgroundDarkBrush}">
+
+    <Grid>
+        <StackPanel VerticalAlignment="Center" MaxWidth="500" Margin="40,0">
+
+            <TextBlock Text="Pair with QR Code"
+                      FontSize="28"
+                      FontWeight="Bold"
+                      Foreground="{StaticResource TextPrimaryBrush}"
+                      Margin="0,0,0,8"/>
+
+            <TextBlock Text="Scan the QR code with your phone to pair automatically"
+                      FontSize="14"
+                      Foreground="{StaticResource TextSecondaryBrush}"
+                      Margin="0,0,0,24"/>
+
+            <!-- QR Code Display -->
+            <Border x:Name="QrCodeBorder"
+                   Background="{StaticResource BackgroundCardBrush}"
+                   BorderBrush="{StaticResource BorderBrush}"
+                   BorderThickness="1"
+                   CornerRadius="12"
+                   Padding="30"
+                   Margin="0,0,0,20"
+                   HorizontalAlignment="Center">
+                <StackPanel HorizontalAlignment="Center">
+                    <Image x:Name="QrCodeImage"
+                          Width="256"
+                          Height="256"
+                          Stretch="Uniform"/>
+                    <TextBlock x:Name="QrStatusText"
+                              Text="Generating QR code..."
+                              FontSize="14"
+                              Foreground="{StaticResource TextSecondaryBrush}"
+                              HorizontalAlignment="Center"
+                              Margin="0,16,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Loading Indicator -->
+            <StackPanel x:Name="LoadingPanel"
+                       Orientation="Horizontal"
+                       HorizontalAlignment="Center"
+                       Visibility="Collapsed"
+                       Margin="0,0,0,20">
+                <Border Width="20" Height="20" Margin="0,0,10,0"
+                       BorderThickness="2"
+                       BorderBrush="{StaticResource AccentBlueBrush}"
+                       CornerRadius="10">
+                    <Border.Triggers>
+                        <EventTrigger RoutedEvent="Loaded">
+                            <BeginStoryboard>
+                                <Storyboard RepeatBehavior="Forever">
+                                    <DoubleAnimation Storyboard.TargetProperty="(Border.RenderTransform).(RotateTransform.Angle)"
+                                                    From="0" To="360"
+                                                    Duration="0:0:1"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </Border.Triggers>
+                    <Border.RenderTransform>
+                        <RotateTransform CenterX="10" CenterY="10"/>
+                    </Border.RenderTransform>
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Offset="0" Color="Transparent"/>
+                            <GradientStop Offset="1" Color="{StaticResource AccentBlue}"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+                <TextBlock Text="Waiting for phone to scan..."
+                          Foreground="{StaticResource TextSecondaryBrush}"
+                          FontSize="14"/>
+            </StackPanel>
+
+            <!-- Success Message -->
+            <Border x:Name="SuccessPanel"
+                   Background="{StaticResource BackgroundCardBrush}"
+                   BorderBrush="{StaticResource AccentGreenBrush}"
+                   BorderThickness="1"
+                   CornerRadius="8"
+                   Padding="20,16"
+                   Visibility="Collapsed"
+                   Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="✓ Device Paired Successfully"
+                              FontSize="18"
+                              FontWeight="SemiBold"
+                              Foreground="{StaticResource AccentGreenBrush}"
+                              Margin="0,0,0,8"/>
+
+                    <TextBlock x:Name="PairedMacText"
+                              Text="Phone MAC: 00:1A:7D:DA:71:13"
+                              FontSize="14"
+                              Foreground="{StaticResource TextSecondaryBrush}"
+                              Margin="0,0,0,16"/>
+
+                    <Button Content="Continue"
+                           Style="{StaticResource PrimaryButtonStyle}"
+                           Width="140"
+                           Height="40"
+                           Click="ContinueButton_Click"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Error Message -->
+            <Border x:Name="ErrorPanel"
+                   Background="{StaticResource BackgroundCardBrush}"
+                   BorderBrush="{StaticResource AccentRedBrush}"
+                   BorderThickness="1"
+                   CornerRadius="8"
+                   Padding="16,12"
+                   Visibility="Collapsed"
+                   Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock x:Name="ErrorText"
+                              Text="Failed to generate QR code"
+                              FontSize="13"
+                              Foreground="{StaticResource AccentRedBrush}"
+                              Margin="0,0,0,12"/>
+                    <Button Content="Try Again"
+                           Style="{StaticResource SecondaryButtonStyle}"
+                           Width="120"
+                           Height="36"
+                           Click="RetryButton_Click"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Timer Display -->
+            <Border x:Name="TimerPanel"
+                   Background="{StaticResource BackgroundCardBrush}"
+                   BorderBrush="{StaticResource BorderBrush}"
+                   BorderThickness="1"
+                   CornerRadius="8"
+                   Padding="16,12"
+                   Margin="0,0,0,20">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="QR code expires in: "
+                              FontSize="13"
+                              Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <TextBlock x:Name="TimerText"
+                              Text="5:00"
+                              FontSize="13"
+                              FontWeight="SemiBold"
+                              Foreground="{StaticResource AccentAmberBrush}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Alternative: Manual Entry -->
+            <TextBlock Text="Or"
+                      FontSize="14"
+                      Foreground="{StaticResource TextSecondaryBrush}"
+                      HorizontalAlignment="Center"
+                      Margin="0,0,0,12"/>
+
+            <Button x:Name="ManualPairButton"
+                   Content="Enter MAC Address Manually"
+                   Style="{StaticResource SecondaryButtonStyle}"
+                   Width="220"
+                   Height="44"
+                   Click="ManualPairButton_Click"/>
+
+        </StackPanel>
+    </Grid>
+</UserControl>
